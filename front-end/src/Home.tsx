@@ -1,0 +1,66 @@
+import axios from "axios";
+import React, { useEffect } from "react";
+import { Link } from "react-router-dom";
+
+interface Student {
+    id: number,
+    name: String,
+    course: String,
+    email: String,
+    phone: String
+}
+
+function Home() {
+    const [students, setStudents] = React.useState<Student[]>([]);
+
+    useEffect(() => {
+        axios.get<Student[]>("http://localhost:8800/student")
+        .then(res => setStudents(res.data))
+        .catch(err => console.log(err))
+    }, []);
+
+    return (
+        <>
+        <div>
+            <h1>Student List</h1>
+        </div>
+        <div>
+            <Link to='/create'>Add+</Link>
+        </div>
+        <div>
+            <table>
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Name</th>
+                    <th>Course</th>
+                    <th>Email</th>
+                    <th>Phone No.</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {
+                    students.map((data) => (
+                        <tr key={data.id}>
+                            <td>{data.id}</td>
+                            <td>{data.name}</td>
+                            <td>{data.course}</td>
+                            <td>{data.email}</td>
+                            <td>{data.phone}</td>
+                            <td>
+                                <button>read</button>
+                                <button>edit</button>
+                                <button>delete</button>
+                            </td>
+                        </tr>
+                    ))
+                }
+            </tbody>
+            </table>
+        </div>
+        </>
+    )
+}
+
+export default Home
