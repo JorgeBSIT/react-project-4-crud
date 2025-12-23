@@ -46,6 +46,40 @@ app.get("/student", (req, res) => {
     });
 });
 
+app.post("/create", (req, res) => {
+    const sql = "INSERT INTO student (name, course, email, phone) VALUES (?, ?, ?, ?)";
+    const values = [
+        req.body.name,
+        req.body.course,
+        req.body.email,
+        req.body.phone
+    ];
+
+    db.query(sql, values, (err, result) => {
+        if(err) {
+            return res.status(500).json({ error: "Error in the server." })
+        }
+        return res.json({ message: "Student added successfully" });
+    });
+});
+
+app.get("/read/:id", (req, res) => {
+    const sql = "SELECT * FROM student WHERE id = ?";
+
+    db.query(sql, [req.params.id], (err, rows) => {
+        if (err) {
+            console.error(err);
+            return res.status(500).json({ error: "Server error." });
+        }
+
+        if (rows.length === 0) {
+            return res.status(404).json({ error: "Student not found." });
+        }
+
+        return res.json(rows[0]);
+    });
+});
+
 const PORT = process.env.PORT || 8800;
 
 app.listen(PORT, () => {
