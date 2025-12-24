@@ -109,6 +109,23 @@ app.put("/update/:id", (req, res) => {
     });
 });
 
+app.delete("/delete/:id", (req, res) => {
+    const sql = "DELETE FROM student WHERE id = ?";
+
+    db.query(sql, [req.params.id], (err, result) => {
+        if (err) {
+            console.error("❌ Delete error:", err);
+            return res.status(500).json({ error: "Server error" });
+        }
+
+        if (result.affectedRows === 0) {
+            return res.status(404).json({ error: "Student not found" });
+        }
+
+        return res.json({ message: "Student deleted successfully" });
+    });
+});
+
 const PORT = process.env.PORT || 8800;
 
 app.listen(PORT, () => {
