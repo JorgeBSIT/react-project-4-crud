@@ -28,29 +28,29 @@ function Read() {
 
     return (
         <>
-            <div>
-                <h1>Student Details</h1>
-            </div>
-            <div>
-                <label htmlFor="">Name: {student.name}</label>
-                <br />
-                <br />
+        <div>
+            <h1>Student Details</h1>
+        </div>
+        <div>
+            <label htmlFor="">Name: {student.name}</label>
+            <br />
+            <br />
 
-                <label htmlFor="">Course: {student.course}</label>
-                <br />
-                <br />
+            <label htmlFor="">Course: {student.course}</label>
+            <br />
+            <br />
 
-                <label htmlFor="">Email: {student.email}</label>
-                <br />
-                <br />
+            <label htmlFor="">Email: {student.email}</label>
+            <br />
+            <br />
 
-                <label htmlFor="">Phone No.: {student.phone}</label>
-                <br />
-                <br />
-                
-                <Link to="/">back</Link>
-                <button>update</button>
-            </div>
+            <label htmlFor="">Phone No.: {student.phone}</label>
+            <br />
+            <br />
+            
+            <Link to="/">back</Link>
+            <Link to={`/update/${id}`}>update</Link>
+        </div>
         </>
     )
 }

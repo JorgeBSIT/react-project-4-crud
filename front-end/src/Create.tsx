@@ -38,7 +38,7 @@ function Create() {
     };
 
     return (
-    <>
+        <>
         <div>
             <h1>Create Student</h1>
         </div>
@@ -96,7 +96,7 @@ function Create() {
                 <button type="submit">submit</button>
             </form>
         </div>
-    </>
+        </>
     )
 }
 
